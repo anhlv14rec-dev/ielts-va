@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>IELTS Learning Platform</title>
+<meta name="claude:search" content="Nền tảng luyện thi IELTS tự học với Dashboard và bốn kỹ năng Listening, Speaking, Reading, Writing. Có audio player, ghi âm, đồng hồ, highlight, bộ đếm từ và chấm điểm tự động. Giao diện tối giản, nền sáng, màu nhấn xanh navy, tương tự các nền tảng EdTech.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#1b2437;--mut:#667085;--line:#e4e6ea;--acc:#1f3a5f;--soft:#e8eef6;--ok:#2f7d5b;--okbg:#e6f3ec;--bad:#a9423b;--badbg:#f9e9e7;--hl:#fff1b8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--card:#1a202a;--ink:#e6e9ef;--mut:#9aa4b5;--line:#2a3240;--acc:#8fb4e8;--soft:#232d3d;--ok:#6fcf9f;--okbg:#17302a;--bad:#f09a92;--badbg:#38201e;--hl:#5a4d12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161d;--card:#1a202a;--ink:#e6e9ef;--mut:#9aa4b5;--line:#2a3240;--acc:#8fb4e8;--soft:#232d3d;--ok:#6fcf9f;--okbg:#17302a;--bad:#f09a92;--badbg:#38201e;--hl:#5a4d12;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,Roboto,system-ui,sans-serif}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:var(--card);border-right:1px solid var(--line);padding:24px 14px;padding-top:calc(24px + env(safe-area-inset-top,0px))}
+.brand{font-weight:700;font-size:17px;color:var(--acc);padding:0 10px 22px}
+aside a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:500;margin-bottom:4px}
+aside a.on{background:var(--soft);color:var(--acc)}
+main{margin-left:220px;padding:28px 36px 60px;max-width:1180px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+.stat b{display:block;font-size:26px;color:var(--acc)}.stat span{color:var(--mut);font-size:13px}
+.btn{background:var(--acc);color:var(--card);border:0;border-radius:10px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn.alt{background:var(--soft);color:var(--acc)}.btn:disabled{opacity:.5}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:6px 14px;cursor:pointer;font:500 13px Inter,sans-serif}
+.tab.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:8px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.muted{color:var(--mut);font-size:13px}.tag{background:var(--soft);color:var(--acc);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.q{padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}.q.ok{background:var(--okbg);border-color:var(--ok)}.q.bad{background:var(--badbg);border-color:var(--bad)}
+.ex{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.opt{display:block;padding:3px 0;cursor:pointer}
+input[type=text],input:not([type]),select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
+textarea{width:100%;resize:vertical;line-height:1.6}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:calc(100vh - 230px);min-height:420px}.split>div{overflow:auto}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--acc)}
+.player{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cue{background:var(--soft);border-radius:10px;padding:14px;margin-bottom:12px}
+.rec{color:var(--bad);font-weight:600}
+@media(max-width:860px){
+aside{inset:auto 0 0 0;width:auto;display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line);z-index:5}
+.brand{display:none}aside a{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px;margin:0}
+main{margin:0;padding:20px 16px 90px}.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}
+.split{grid-template-columns:1fr;height:auto}.split>div{overflow:visible;max-height:none}}
+</style>
+</head>
+<body>
+<aside id="nav"></aside>
+<main id="app"></main>
+<script>
+const P={home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',head:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',play:'<path d="m6 3 14 9-14 9z"/>',pause:'<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',back:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',vol:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',check:'<path d="M20 6 9 17l-5-5"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let timers=[];const clr=()=>{timers.forEach(clearInterval);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function countdown(el,secs,end){let t=secs;el.textContent=mmss(t);const h=setInterval(()=>{t--;el.textContent=mmss(Math.max(t,0));if(t<=0){clearInterval(h);end&&end()}},1000);timers.push(h);return()=>clearInterval(h)}
+const prog=store.get('ielts_prog',{Listening:62,Reading:70,Writing:55,Speaking:48});
+/* ---------- question engine ---------- */
+const norm=s=>(s||'').toLowerCase().replace(/[\s£,.]/g,'');
+function fld(q,key,v){if(q.k=='fill')return`<input type="text" data-id="${q.id}" value="${v||''}" autocomplete="off" style="width:150px">`;
+if(q.k=='sel')return`<select data-id="${q.id}"><option value="">Chọn…</option>${q.o.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;
+return q.o.map(o=>`<label class="opt"><input type="radio" name="${key}${q.id}" data-id="${q.id}" value="${o}" ${o==v?'checked':''}> ${o}</label>`).join('')}
+function qsHtml(list,key,saved={}){return list.map((q,i)=>`<div class="q" data-box="${q.id}"><div class="muted">${i+1}. ${q.type}</div><div style="margin:4px 0 6px">${q.t.replace('__',fld(q,key,saved[q.id]))}</div>${q.k=='mc'||q.k=='sel'&&!q.t.includes('__')?'':''}${q.t.includes('__')?'':fld(q,key,saved[q.id])}<p class="ex" hidden></p></div>`).join('')}
+const vals=root=>{const r={};root.querySelectorAll('[data-id]').forEach(e=>{if(e.type=='radio'){if(e.checked)r[e.dataset.id]=e.value}else r[e.dataset.id]=e.value});return r};
+function grade(list,root){const v=vals(root);let n=0;list.forEach(q=>{const ok=q.a.some(a=>norm(a)==norm(v[q.id]));n+=ok;const b=root.querySelector(`[data-box="${q.id}"]`);b.classList.remove('ok','bad');b.classList.add(ok?'ok':'bad');const e=b.querySelector('.ex');e.hidden=false;e.textContent=(ok?'Chính xác. ':'Đáp án: '+q.a[0]+'. ')+q.e});return n}
+/* ---------- views ---------- */
+const NAV=[['dashboard','Dashboard','home'],['listening','Listening','head'],['speaking','Speaking','mic'],['reading','Reading','book'],['writing','Writing','pen']];
+$('#nav').innerHTML='<div class="brand">IELTS Learning</div>'+NAV.map(n=>`<a href="#${n[0]}" data-r="${n[0]}">${ic(n[2])}<span>${n[1]}</span></a>`).join('');
+const V={};
+V.dashboard=()=>{const sk=Object.entries(prog);return`<h1>Chào mừng trở lại, Minh</h1><p class="sub">Dữ liệu minh họa. Điểm các kỹ năng sẽ cập nhật theo bài bạn nộp trong phiên này.</p>
+<div class="grid g4"><div class="card stat"><b>7.0</b><span>Band mục tiêu</span></div><div class="card stat"><b>12 ngày</b><span>Học liên tục</span></div><div class="card stat"><b>6,5 giờ</b><span>Học tuần này</span></div><div class="card" style="display:flex;align-items:center"><button class="btn" onclick="location.hash='listening'">${ic('play')} Continue Learning</button></div></div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h2>Tiến độ 4 kỹ năng</h2>${sk.map(([k,v])=>`<div style="margin-bottom:12px"><div class="row" style="border:0;padding:0 0 4px"><span>${k}</span><span class="muted">${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div></div>`).join('')}</div>
+<div class="card"><h2>Thời gian học trong tuần</h2><svg viewBox="0 0 280 120" width="100%">${[40,75,30,90,60,100,45].map((h,i)=>`<rect x="${12+i*38}" y="${100-h}" width="24" height="${h}" rx="4" fill="var(--acc)" opacity=".85"/><text x="${24+i*38}" y="115" font-size="10" text-anchor="middle" fill="var(--mut)">${['T2','T3','T4','T5','T6','T7','CN'][i]}</text>`).join('')}</svg></div>
+<div class="card"><h2>Bài học gần đây</h2>${[['Reading: Urban Forests','Hôm qua'],['Listening Part 2','2 ngày trước'],['Writing Task 2','3 ngày trước']].map(r=>`<div class="row"><span>${r[0]}</span><span class="muted">${r[1]}</span></div>`).join('')}</div>
+<div class="card"><h2>Lịch học sắp tới</h2>${[['Speaking Part 2','Hôm nay, 19:30'],['Writing Task 1','Thứ Ba, 20:00'],['Mock Test Reading','Thứ Bảy, 09:00']].map(r=>`<div class="row"><span>${r[0]}</span><span class="tag">${r[1]}</span></div>`).join('')}</div></div>`};
+/* Listening */
+const L=[
+{n:'Part 1',s:'Receptionist: Good morning, Riverside Language Centre. Caller: Hello, I would like to join the evening course. Receptionist: Certainly. Can I take your surname? Caller: It’s Harrington, H A R R I N G T O N. Receptionist: And your phone number? Caller: 0 7 7 4 9 1 5 3 2 8. Receptionist: The course starts on the fourteenth of March and costs two hundred and forty pounds.',qs:[
+{id:'l1',k:'fill',type:'Form Completion',t:'Surname: __',a:['Harrington'],e:'Người gọi đánh vần H-A-R-R-I-N-G-T-O-N.'},
+{id:'l2',k:'fill',type:'Form Completion',t:'Phone: __',a:['0774915328'],e:'Dãy số được đọc từng chữ số.'},
+{id:'l3',k:'fill',type:'Form Completion',t:'Course fee: £__',a:['240'],e:'“Two hundred and forty pounds”.'}]},
+{n:'Part 2',s:'Welcome to the City Museum. The museum is open every day except Monday. The most popular exhibit is the maritime gallery on the second floor, and the café is next to the main entrance. Please note that photography is permitted but flash is not.',qs:[
+{id:'l4',k:'mc',type:'Multiple Choice',t:'On which day is the museum closed?',o:['Sunday','Monday','Tuesday'],a:['Monday'],e:'“Open every day except Monday”.'},
+{id:'l5',k:'mc',type:'Multiple Choice',t:'Where is the café?',o:['On the second floor','Next to the main entrance','In the basement'],a:['Next to the main entrance'],e:'Tầng hai là phòng trưng bày hàng hải, không phải café.'}]},
+{n:'Part 3',s:'Anna: I think we should start the presentation with the survey results. Ben: I prefer starting with the background, then the survey. Anna: Fine, and Maria can do the conclusion. Ben: Great, I will handle the graphs.',qs:[
+{id:'l6',k:'sel',type:'Matching',t:'Who will prepare the graphs?',o:['Anna','Ben','Maria'],a:['Ben'],e:'Ben nói “I will handle the graphs”.'},
+{id:'l7',k:'sel',type:'Matching',t:'Who will do the conclusion?',o:['Anna','Ben','Maria'],a:['Maria'],e:'Anna giao phần kết luận cho Maria.'}]},
+{n:'Part 4',s:'Standing at the main gate, the library is straight ahead. The sports hall is on your left, and the cafeteria is on your right, behind the garden.',map:1,qs:[
+{id:'l8',k:'sel',type:'Map Labelling',t:'Sports hall is building:',o:['A','B','C'],a:['A'],e:'Bên trái cổng chính, tức ô A.'},
+{id:'l9',k:'sel',type:'Map Labelling',t:'Cafeteria is building:',o:['A','B','C'],a:['C'],e:'Bên phải, sau khu vườn, tức ô C.'}]}];
+V.listening=()=>`<h1>Listening Practice</h1><p class="sub">Trình độ Band 5.0 – 6.5. Audio được đọc bằng giọng tổng hợp của trình duyệt.</p><div class="tabs" id="lt">${L.map((p,i)=>`<button class="tab" data-i="${i}">${p.n}</button>`).join('')}</div><div id="lb"></div>`;
+let au={pos:0,base:0,vol:1,state:0};
+function listenInit(){const show=i=>{clr();au={pos:0,base:0,vol:au.vol,state:0};const p=L[i];$$('#lt .tab').forEach((t,j)=>t.classList.toggle('on',i==j));
+$('#lb').innerHTML=`<div class="card" style="margin-bottom:16px"><div class="player"><button class="btn" id="pp">${ic('play')}<span>Phát</span></button><button class="btn alt" id="rw">${ic('back')} Tua lại</button><span class="muted">${ic('vol')}</span><input type="range" id="vo" min="0" max="1" step=".1" value="${au.vol}"><span class="muted" id="ae"></span></div></div>
+${p.map?`<div class="card" style="margin-bottom:16px"><svg viewBox="0 0 260 150" width="260"><rect x="95" y="10" width="70" height="40" rx="6" fill="none" stroke="var(--mut)"/><text x="130" y="35" text-anchor="middle" fill="var(--ink)" font-size="12">Library</text><rect x="10" y="60" width="60" height="40" rx="6" fill="var(--soft)" stroke="var(--acc)"/><text x="40" y="85" text-anchor="middle" fill="var(--ink)" font-size="14">A</text><rect x="95" y="60" width="70" height="40" rx="6" fill="var(--soft)" stroke="var(--acc)"/><text x="130" y="85" text-anchor="middle" fill="var(--ink)" font-size="14">B</text><rect x="190" y="60" width="60" height="40" rx="6" fill="var(--soft)" stroke="var(--acc)"/><text x="220" y="85" text-anchor="middle" fill="var(--ink)" font-size="14">C</text><rect x="100" y="120" width="60" height="22" rx="4" fill="var(--acc)"/><text x="130" y="136" text-anchor="middle" fill="var(--card)" font-size="11">Main gate</text></svg></div>`:''}
+<div class="card" id="lq">${qsHtml(p.qs,'L')}<button class="btn" id="ls">${ic('check')} Nộp bài</button> <p id="lr" class="muted"></p><details id="tr" hidden><summary>Xem transcript</summary><p>${p.s}</p></details></div>`;
+const text=p.s,play=f=>{speechSynthesis.cancel();au.base=f;const u=new SpeechSynthesisUtterance(text.slice(f));u.lang='en-GB';u.volume=au.vol;u.onboundary=e=>au.pos=f+e.charIndex;u.onend=()=>{au.state=0;upd()};speechSynthesis.speak(u);au.state=1;upd()};
+const upd=()=>{$('#pp').innerHTML=ic(au.state==1?'pause':'play')+'<span>'+(au.state==1?'Tạm dừng':au.state==2?'Tiếp tục':'Phát')+'</span>'};
+if(!window.speechSynthesis){$('#ae').textContent='Trình duyệt không hỗ trợ audio. Hãy đọc transcript sau khi nộp.'}
+$('#pp').onclick=()=>{if(!window.speechSynthesis)return;if(au.state==0)play(0);else if(au.state==1){speechSynthesis.pause();au.state=2;upd()}else{speechSynthesis.resume();au.state=1;upd()}};
+$('#rw').onclick=()=>{if(!window.speechSynthesis)return;let f=Math.max(0,au.pos-90);f=text.indexOf(' ',f)+1||0;play(f)};
+$('#vo').oninput=e=>{au.vol=+e.target.value;if(au.state==1)play(au.pos)};
+$('#ls').onclick=()=>{const n=grade(p.qs,$('#lq'));$('#lr').textContent=`Kết quả: ${n}/${p.qs.length}`;$('#tr').hidden=false;prog.Listening=Math.round(n/p.qs.length*100);store.set('ielts_prog',prog)}};
+$$('#lt .tab').forEach(t=>t.onclick=()=>show(+t.dataset.i));show(0)}
+/* Speaking */
+const S=[{n:'Part 1',prep:0,say:30,h:'Introduction & Interview',q:['Where is your hometown, and what do you like about it?','Do you prefer living in a city or the countryside?','What do you usually do in your free time?'],v:['a bustling metropolis','laid-back','I’m particularly fond of…','It’s a great place to unwind']},
+{n:'Part 2',prep:60,say:120,h:'Long Turn: Cue Card',q:['Describe a book that you enjoyed reading.<br>You should say: what the book was, when you read it, what it was about, and explain why you enjoyed it.'],v:['a page-turner','thought-provoking','What really struck me was…','Looking back, I would say…']},
+{n:'Part 3',prep:0,say:60,h:'Discussion',q:['Why do some people prefer reading to watching films?','How might reading habits change in the future?'],v:['on the one hand… on the other hand','a growing trend','It could be argued that…','If this continues, then…']}];
+V.speaking=()=>`<h1>Speaking Practice</h1><p class="sub">Đọc câu hỏi, ghi âm câu trả lời, nghe lại và tự chấm theo 4 tiêu chí.</p><div class="tabs" id="st">${S.map((p,i)=>`<button class="tab" data-i="${i}">${p.n}</button>`).join('')}</div><div id="sb"></div>`;
+function speakInit(){let rec,chunks,stopT=()=>{};const show=i=>{clr();const p=S[i];$$('#st .tab').forEach((t,j)=>t.classList.toggle('on',i==j));
+$('#sb').innerHTML=`<div class="grid g2"><div class="card"><h2>${p.h}</h2>${p.q.map(q=>`<div class="cue">${q}</div>`).join('')}
+<div class="player">${p.prep?`<button class="btn alt" id="pr">${ic('clock')} Chuẩn bị ${p.prep}s</button>`:''}<button class="btn" id="rc">${ic('mic')}<span>Ghi âm</span></button><span class="timer" id="tm">${mmss(p.say)}</span></div><p class="muted" id="sm"></p><audio id="pl" controls hidden style="width:100%;margin-top:8px"></audio>
+<h3 style="margin-top:16px">Ghi chú ý tưởng</h3><textarea rows="4" placeholder="Từ khóa, ví dụ, cấu trúc câu…"></textarea></div>
+<div><div class="card" style="margin-bottom:16px"><h2>Gợi ý từ vựng và cấu trúc</h2>${p.v.map(v=>`<span class="tag" style="display:inline-block;margin:0 6px 6px 0">${v}</span>`).join('')}</div>
+<div class="card"><h2>Tự đánh giá</h2>${['Fluency and Coherence','Lexical Resource','Grammatical Range and Accuracy','Pronunciation'].map(c=>`<div class="row"><span>${c}</span><select class="sc">${[4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9].map(b=>`<option ${b==6?'selected':''}>${b}</option>`).join('')}</select></div>`).join('')}<p style="margin:12px 0 0">Band ước tính: <b class="timer" id="ov">6.0</b></p></div></div></div>`;
+const calc=()=>{const a=$$('.sc').map(s=>+s.value);$('#ov').textContent=(Math.round(a.reduce((x,y)=>x+y)/4*2)/2).toFixed(1)};$$('.sc').forEach(s=>s.onchange=calc);calc();
+if(p.prep)$('#pr').onclick=()=>{$('#pr').disabled=true;countdown($('#tm'),p.prep,()=>{$('#tm').textContent=mmss(p.say);$('#pr').disabled=false;$('#sm').textContent='Hết giờ chuẩn bị. Bấm Ghi âm để trả lời.'})};
+$('#rc').onclick=async()=>{if(rec&&rec.state=='recording'){rec.stop();return}
+try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());stopT();$('#pl').src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));$('#pl').hidden=false;$('#rc').innerHTML=ic('mic')+'<span>Ghi âm lại</span>';$('#sm').textContent='Đã ghi xong. Hãy nghe lại và tự đánh giá.'};
+rec.start();$('#rc').innerHTML=ic('stop')+'<span>Dừng</span>';$('#sm').innerHTML='<span class="rec">Đang ghi âm…</span>';stopT=countdown($('#tm'),p.say,()=>rec.state=='recording'&&rec.stop())}
+catch(e){$('#sm').textContent='Không truy cập được micro. Hãy cấp quyền micro cho trình duyệt hoặc mở trang ở tab riêng.'}}};
+$$('#st .tab').forEach(t=>t.onclick=()=>show(+t.dataset.i));show(0)}
+/* Reading */
+const R=[
+{id:'r1',k:'mc',type:'True / False / Not Given',t:'Tree-lined streets can be noticeably cooler in summer.',o:['True','False','Not Given'],a:['True'],e:'Đoạn A: mát hơn tới khoảng bốn độ.'},
+{id:'r2',k:'mc',type:'True / False / Not Given',t:'Trees cost less to maintain than air conditioning.',o:['True','False','Not Given'],a:['Not Given'],e:'Bài không so sánh chi phí này.'},
+{id:'r3',k:'mc',type:'Yes / No / Not Given',t:'The writer thinks greenery should be treated as essential infrastructure.',o:['Yes','No','Not Given'],a:['Yes'],e:'Đoạn C: planners should treat greenery as essential infrastructure.'},
+{id:'r4',k:'mc',type:'Multiple Choice',t:'What is the writer’s main point?',o:['Urban trees are too costly','Urban trees bring wide benefits that justify investment','Only a few species are worth planting'],a:['Urban trees bring wide benefits that justify investment'],e:'Cả ba đoạn đều nêu lợi ích và kết luận nên đầu tư.'},
+{id:'r5',k:'sel',type:'Matching Headings',t:'Heading for paragraph B:',o:['i. Trees as air filters','ii. Social effects of greenery','iii. Cooling the city'],a:['i. Trees as air filters'],e:'Đoạn B nói về việc lá cây giữ bụi.'},
+{id:'r6',k:'fill',type:'Sentence Completion',t:'Leaves trap fine __ released by traffic.',a:['dust'],e:'Đoạn B: “fine dust released by traffic”.'},
+{id:'r7',k:'fill',type:'Summary Completion',t:'Residents of greener streets report lower levels of __.',a:['stress'],e:'Đoạn C: “lower stress”.'}];
+V.reading=()=>`<h1>Reading Practice</h1><p class="sub">Bôi đen văn bản rồi bấm Highlight. Câu trả lời được tự động lưu. <span class="timer" id="rt">20:00</span></p>
+<div class="split"><div class="card" id="ps"><h2>The Return of Urban Forests</h2><p><b>A</b> Over the past two decades, many cities have rediscovered the value of trees. Studies in several European capitals show that tree-lined streets can be up to four degrees cooler than treeless ones during summer, which reduces the need for energy-hungry cooling.</p><p><b>B</b> Trees also act as natural filters. Their leaves trap fine dust released by traffic, and research suggests that a single mature tree can capture several kilograms of it each year. However, the benefits depend on species and location, and poorly chosen trees may release compounds that worsen smog.</p><p><b>C</b> The effects are not only physical. Residents of greener streets report lower stress and stronger community ties. Although the initial cost of planting and maintenance is considerable, cities that postpone investment in urban forests are likely to pay more in health care and energy in the long run, and planners should treat greenery as essential infrastructure rather than decoration.</p></div>
+<div class="card" id="rq"><div class="player" style="margin-bottom:12px"><button class="btn alt" id="hl">${ic('pen')} Highlight</button><button class="btn alt" id="uh">Xóa highlight</button></div>${qsHtml(R,'R',store.get('ielts_r',{}))}<button class="btn" id="rs">${ic('check')} Nộp bài</button> <p id="rr" class="muted"></p></div></div>`;
+function readInit(){countdown($('#rt'),1200,()=>$('#rt').textContent='00:00 · Hết giờ');
+$('#hl').onclick=()=>{const s=getSelection();if(!s.rangeCount||s.isCollapsed||!$('#ps').contains(s.anchorNode))return;try{const m=document.createElement('mark');s.getRangeAt(0).surroundContents(m)}catch(e){}s.removeAllRanges()};
+$('#uh').onclick=()=>$$('#ps mark').forEach(m=>m.replaceWith(...m.childNodes));
+$('#rq').addEventListener('input',()=>store.set('ielts_r',vals($('#rq'))));
+$('#rs').onclick=()=>{const n=grade(R,$('#rq'));$('#rr').textContent=`Kết quả: ${n}/${R.length}`;prog.Reading=Math.round(n/R.length*100);store.set('ielts_prog',prog)}}
+/* Writing */
+const W=[{n:'Task 1',min:150,t:20,p:'The table shows the percentage of households with internet access in four countries in 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<table style="margin-top:10px;border-collapse:collapse;width:100%"><tr><th align="left">Country</th><th>2010</th><th>2020</th></tr><tr><td>Vietnam</td><td align="center">31%</td><td align="center">78%</td></tr><tr><td>Japan</td><td align="center">86%</td><td align="center">93%</td></tr><tr><td>Brazil</td><td align="center">45%</td><td align="center">83%</td></tr><tr><td>Kenya</td><td align="center">12%</td><td align="center">40%</td></tr></table>',g:['Mở bài: diễn đạt lại đề.','Overview: nêu xu hướng chung và điểm nổi bật.','Thân bài: so sánh số liệu, không đưa ý kiến cá nhân.']},
+{n:'Task 2',min:250,t:40,p:'Some people believe that university education should be free for everyone, while others think students should pay for it. Discuss both views and give your own opinion.',g:['Mở bài: paraphrase đề và nêu quan điểm.','Hai đoạn thân bài: mỗi đoạn một ý chính, có ví dụ.','Kết bài: nhắc lại quan điểm, không thêm ý mới.']}];
+V.writing=()=>`<h1>Writing Practice</h1><p class="sub">IELTS Academic Writing.</p><div class="tabs" id="wt">${W.map((p,i)=>`<button class="tab" data-i="${i}">${p.n}</button>`).join('')}</div><div id="wb"></div>`;
+function writeInit(){const show=i=>{clr();const p=W[i],k='ielts_w'+i;$$('#wt .tab').forEach((t,j)=>t.classList.toggle('on',i==j));
+$('#wb').innerHTML=`<div class="grid g2"><div class="card"><h2>Đề bài</h2><p>${p.p}</p><h3 style="margin-top:14px">Hướng dẫn</h3><ul style="margin:0;padding-left:18px;color:var(--mut)">${p.g.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="card"><div class="player" style="justify-content:space-between;margin-bottom:10px"><span>${ic('clock')} <span class="timer" id="wtm">${mmss(p.t*60)}</span></span><span><b id="wc">0</b> từ <span class="muted">(tối thiểu ${p.min})</span></span></div><textarea id="ed" rows="16" placeholder="Viết bài của bạn tại đây…"></textarea><div class="player" style="margin-top:10px"><button class="btn" id="sv">Lưu bản nháp</button><span class="muted" id="ss"></span></div></div></div>`;
+const ed=$('#ed');ed.value=store.get(k,'');const cnt=()=>{const n=ed.value.trim().split(/\s+/).filter(Boolean).length;$('#wc').textContent=n;$('#wc').style.color=n>=p.min?'var(--ok)':'var(--ink)'};cnt();
+let to;ed.oninput=()=>{cnt();clearTimeout(to);to=setTimeout(save,800)};const save=()=>{store.set(k,ed.value);$('#ss').textContent='Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})};$('#sv').onclick=save;
+countdown($('#wtm'),p.t*60,()=>$('#wtm').textContent='00:00 · Hết giờ')};
+$$('#wt .tab').forEach(t=>t.onclick=()=>show(+t.dataset.i));show(0)}
+/* router */
+const INIT={listening:listenInit,speaking:speakInit,reading:readInit,writing:writeInit};
+function route(){clr();const r=NAV.some(n=>n[0]==location.hash.slice(1))?location.hash.slice(1):'dashboard';
+$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r==r));$('#app').innerHTML=V[r]();INIT[r]&&INIT[r]();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
